@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page studio" data-page="chat">
+  <div class="studio-main">
+    <section class="card">
+      <h2>Choose Twins</h2>
+      <div class="muted" style="margin-bottom: 8px;">Select one or more twins to compare responses.</div>
+      <div class="list" id="twins-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Chat <span class="badge" id="active-twin"></span></h2>
+      <div class="muted" id="selected-twins" style="margin-top: 6px;"></div>
+      <div class="toggle-row">
+        <button class="pill active" id="mode-grounded">Grounded</button>
+        <button class="pill" id="mode-assisted">Assisted</button>
+        <button class="ghost" id="show-context">Show Context</button>
+      </div>
+      <div class="chat" id="chat-thread"></div>
+      <div class="row">
+        <textarea id="chat-input" rows="3" placeholder="Ask the twin a question"></textarea>
+        <button class="primary" id="send-chat">Send</button>
+      </div>
+    </section>
+  </div>
+
+  <aside class="studio-sources">
+    <section class="card">
+      <h2>Context Preview</h2>
+      <div class="context" id="context-preview">
+        <div class="muted">No context loaded. Use “Show Context”.</div>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

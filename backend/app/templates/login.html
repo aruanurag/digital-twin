@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page">
+  <section class="card">
+    <h2>Admin Login</h2>
+    <p class="muted">Admins can see all twins. Everyone else is scoped to their session.</p>
+    {% if error %}
+      <div class="pill error">{{ error }}</div>
+    {% endif %}
+    <form class="form" method="post" action="/login">
+      <label>
+        Username
+        <input type="text" name="username" required />
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" required />
+      </label>
+      <button class="button" type="submit">Sign in</button>
+    </form>
+    {% if show_guest %}
+      <div style="margin-top: 12px;">
+        <a class="button ghost" href="/guest">Continue as guest</a>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

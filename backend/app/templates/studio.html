@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page studio" data-page="studio">
+  <div class="studio-main">
+    <section class="card">
+      <h2>Twins</h2>
+      <div class="list" id="twins-list"></div>
+      <div class="divider"></div>
+      <div class="row">
+        <select id="twin-type">
+          <option value="person">Person</option>
+          <option value="company">Company / Industry</option>
+          <option value="research">Research Entity</option>
+        </select>
+        <input id="twin-name" placeholder="Twin name" />
+        <textarea id="twin-desc" rows="3" placeholder="Description"></textarea>
+        <button class="primary" id="create-twin">Create Twin</button>
+        <button class="secondary" id="delete-twin" disabled>Delete Selected</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ingest Source</h2>
+      <div id="ingest-error" class="pill error hidden"></div>
+      <div class="row">
+        <select id="source-type">
+          <option value="url">URL</option>
+          <option value="doc">Document</option>
+          <option value="transcript">Transcript</option>
+        </select>
+        <input id="source-title" placeholder="Title" />
+        <div id="source-url-wrap">
+          <input id="source-url" placeholder="URL" />
+          <textarea id="source-text" rows="6" placeholder="Optional: paste text (leave empty to fetch from URL)"></textarea>
+        </div>
+        <div id="source-doc-wrap" class="hidden">
+          <input id="source-file" type="file" accept=".pdf,.docx" />
+        </div>
+        <div id="source-transcript-wrap" class="hidden">
+          <textarea id="source-transcript" rows="8" placeholder="Paste transcript text"></textarea>
+        </div>
+        <button class="primary" id="ingest-source">Ingest</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="context-card">
+      <h2>Context Preview</h2>
+      <div class="context" id="context-preview"></div>
+    </section>
+  </div>
+
+  <aside class="studio-sources">
+    <section class="card">
+      <h2>Sources</h2>
+      <div class="sources" id="sources-list"></div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

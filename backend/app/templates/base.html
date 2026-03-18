@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Twin Studio</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="shell">
+        <aside class="sidebar">
+          <div class="brand">
+            <div class="brand-title">Digital Twin</div>
+            <div class="brand-sub">Studio</div>
+          </div>
+          <nav class="nav">
+            <a class="nav-link {% if active_nav == 'studio' %}active{% endif %}" href="/">Studio</a>
+            <a class="nav-link {% if active_nav == 'chat' %}active{% endif %}" href="/chat">Chat</a>
+          </nav>
+        </aside>
+
+        <main class="content">
+          <header class="hero">
+            <div class="hero-row">
+              <div>
+                <h1>Digital Twin Studio</h1>
+                <p>Modular ingestion + RAG. Start by creating a twin and feeding it sources.</p>
+              </div>
+              <div class="auth-actions">
+                <a class="button ghost" href="/login">Admin Login</a>
+                <a class="button" href="/logout">Logout</a>
+              </div>
+            </div>
+          </header>
+
+          {% block content %}{% endblock %}
+        </main>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it-mark@3.0.1/dist/markdown-it-mark.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+    <script defer src="/static/app.js"></script>
+  </body>
+</html>
